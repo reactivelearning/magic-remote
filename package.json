@@ -1,13 +1,32 @@
 {
-  "name": "MagicRemote",
+  "name": "magic-remote",
   "version": "0.0.1",
   "private": true,
+  "description": "A React Native app for Magic Remote functionality",
+  "main": "index.js",
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
-    "lint": "eslint .",
+    "lint": "eslint . --ext .js,.jsx,.ts,.tsx",
+    "lint:fix": "eslint . --ext .js,.jsx,.ts,.tsx --fix",
     "start": "react-native start",
-    "test": "jest"
+    "start:reset": "react-native start --reset-cache",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "clean": "rm -rf node_modules && npm install",
+    "clean:android": "cd android && ./gradlew clean && cd ..",
+    "clean:ios": "cd ios && xcodebuild clean && cd ..",
+    "build:android": "cd android && ./gradlew assembleRelease && cd ..",
+    "build:android:debug": "cd android && ./gradlew assembleDebug && cd ..",
+    "build:ios": "cd ios && xcodebuild -workspace MagicRemote.xcworkspace -scheme MagicRemote -configuration Release -destination generic/platform=iOS -archivePath MagicRemote.xcarchive archive && cd ..",
+    "bundle:android": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res",
+    "bundle:ios": "react-native bundle --platform ios --dev false --entry-file index.js --bundle-output ios/main.jsbundle --assets-dest ios",
+    "pod:install": "cd ios && pod install && cd ..",
+    "pod:update": "cd ios && pod update && cd ..",
+    "metro:reset": "npx react-native start --reset-cache",
+    "doctor": "npx react-native doctor",
+    "info": "npx react-native info"
   },
   "dependencies": {
     "react": "19.1.0",
@@ -36,6 +55,19 @@
     "typescript": "^5.8.3"
   },
   "engines": {
-    "node": ">=18"
-  }
+    "node": ">=18",
+    "npm": ">=8"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/magic-remote.git"
+  },
+  "keywords": [
+    "react-native",
+    "mobile",
+    "remote",
+    "magic"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
 }

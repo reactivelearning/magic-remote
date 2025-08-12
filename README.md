@@ -1,97 +1,219 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Magic Remote
 
-# Getting Started
+A React Native application for Magic Remote functionality, supporting both Android and iOS platforms.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🚀 Quick Start
 
-## Step 1: Start Metro
+### Prerequisites
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- **Node.js** >= 18 (recommended: >= 20.19.4)
+- **npm** >= 8
+- **React Native CLI** (installed globally or via npx)
+- **Android Studio** (for Android development)
+- **Xcode** (for iOS development, macOS only)
+- **CocoaPods** (for iOS dependencies)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Installation
 
-```sh
-# Using npm
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/magic-remote.git
+   cd magic-remote
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **iOS Setup** (macOS only)
+   ```bash
+   npm run pod:install
+   ```
+
+## 📱 Development
+
+### Starting the Development Server
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+### Running on Android
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+1. **Start Android emulator or connect device**
+2. **Run the app**
+   ```bash
+   npm run android
+   ```
 
-### Android
+### Running on iOS (macOS only)
 
-```sh
-# Using npm
-npm run android
+1. **Run the app**
+   ```bash
+   npm run ios
+   ```
+   
+   **Alternative: Open in Xcode**
+   ```bash
+   xed -b ios
+   ```
 
-# OR using Yarn
-yarn android
+### Development Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm start` | Start Metro bundler |
+| `npm run start:reset` | Start Metro with cache reset |
+| `npm run android` | Run on Android |
+| `npm run ios` | Run on iOS |
+| `npm run lint` | Run ESLint |
+| `npm run lint:fix` | Fix ESLint issues |
+| `npm test` | Run tests |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:coverage` | Run tests with coverage |
+
+## 🏗️ Building for Production
+
+### Android Production Build
+
+1. **Generate release bundle**
+   ```bash
+   npm run bundle:android
+   ```
+
+2. **Build APK**
+   ```bash
+   npm run build:android
+   ```
+
+3. **Build AAB (for Play Store)**
+   ```bash
+   cd android && ./gradlew bundleRelease && cd ..
+   ```
+
+### iOS Production Build
+
+1. **Generate release bundle**
+   ```bash
+   npm run bundle:ios
+   ```
+
+2. **Build for Archive**
+   ```bash
+   npm run build:ios
+   ```
+
+3. **Open in Xcode for distribution**
+   ```bash
+   xed -b ios
+   ```
+
+## 🧹 Maintenance Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run clean` | Clean node_modules and reinstall |
+| `npm run clean:android` | Clean Android build |
+| `npm run clean:ios` | Clean iOS build |
+| `npm run pod:install` | Install iOS CocoaPods |
+| `npm run pod:update` | Update iOS CocoaPods |
+| `npm run metro:reset` | Reset Metro cache |
+| `npm run doctor` | Check React Native environment |
+| `npm run info` | Display React Native info |
+
+## 📁 Project Structure
+
+```
+magic-remote/
+├── android/          # Android native code
+├── ios/             # iOS native code
+├── __tests__/       # Test files
+├── App.tsx          # Main app component
+├── index.js         # App entry point
+├── package.json     # Dependencies and scripts
+├── metro.config.js  # Metro bundler config
+├── babel.config.js  # Babel configuration
+├── tsconfig.json    # TypeScript configuration
+└── README.md        # This file
 ```
 
-### iOS
+## 🔧 Configuration Files
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+- **metro.config.js**: Metro bundler configuration
+- **babel.config.js**: Babel transpiler settings
+- **tsconfig.json**: TypeScript compiler options
+- **.eslintrc.js**: ESLint rules
+- **.prettierrc.js**: Prettier formatting rules
+- **jest.config.js**: Jest testing configuration
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## 🐛 Troubleshooting
 
-```sh
-bundle install
+### Common Issues
+
+1. **Metro bundler issues**
+   ```bash
+   npm run metro:reset
+   ```
+
+2. **iOS build issues**
+   ```bash
+   npm run clean:ios
+   npm run pod:install
+   ```
+
+3. **Android build issues**
+   ```bash
+   npm run clean:android
+   ```
+
+4. **Dependency issues**
+   ```bash
+   npm run clean
+   ```
+
+### Environment Check
+
+Run the following to verify your setup:
+```bash
+npm run doctor
 ```
 
-Then, and every time you update your native dependencies, run:
+## 📦 Release Process
 
-```sh
-bundle exec pod install
-```
+### Android Release
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+1. Update version in `android/app/build.gradle`
+2. Generate signed APK/AAB
+3. Test on multiple devices
+4. Upload to Play Store
 
-```sh
-# Using npm
-npm run ios
+### iOS Release
 
-# OR using Yarn
-yarn ios
-```
+1. Update version in Xcode project
+2. Archive the app in Xcode
+3. Test on multiple devices
+4. Upload to App Store Connect
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 🤝 Contributing
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
 
-## Step 3: Modify your app
+## 📄 License
 
-Now that you have successfully run the app, let's make changes!
+This project is licensed under the MIT License - see the LICENSE file for details.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 🆘 Support
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+For support and questions:
+- Create an issue on GitHub
+- Check the troubleshooting section above
+- Review React Native documentation
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+---
 
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+**Note**: This project requires React Native 0.81.0 and is compatible with Node.js >= 18.
