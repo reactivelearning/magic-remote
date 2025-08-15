@@ -227,7 +227,7 @@ function AppContent() {
           onPress={() => handleRemoteAction('Volume')}
           activeOpacity={0.7}
         >
-          <Icon name="add" size={20} color={colors.text.primary} />
+          <Icon name="add" size={27} color={colors.primary.violet} />
           <Text style={styles.volumeText}>VOL</Text>
           <Icon name="remove" size={20} color={colors.text.primary} />
         </TouchableOpacity>
@@ -240,6 +240,7 @@ function AppContent() {
             activeOpacity={0.7}
           >
             <Icon name="mic" size={20} color={colors.text.primary} />
+            
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -273,9 +274,9 @@ function AppContent() {
           onPress={() => handleRemoteAction('Channel')}
           activeOpacity={0.7}
         >
-          <Icon name="chevronUp" size={20} color={colors.primary.violet} />
+          <Icon name="chevronUp" size={15} color={colors.text.primary} />
           <Text style={styles.channelText}>CH</Text>
-          <Icon name="chevronDown" size={20} color={colors.primary.violet} />
+          <Icon name="chevronDown" size={15} color={colors.text.primary} />
         </TouchableOpacity>
       </View>
 
@@ -407,6 +408,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     paddingRight: safeAreaInsets.right,
   },
   topSection: {
+    backgroundColor: colors.background.quaternary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -426,7 +428,8 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     shadowOpacity: 0.4,
     shadowRadius: 10,
     borderWidth: 2,
-    borderColor: colors.border.primary,
+    borderColor: colors.border.glowing,
+    boxShadow: `0 0 10px 0 ${colors.border.glowing}`,
   },
   menuButton: {
     paddingHorizontal: spacing.lg,
@@ -463,27 +466,42 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderColor: colors.border.primary,
   },
   centralSection: {
+    backgroundColor: colors.background.quaternary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.lg,
+    paddingVertical: spacing.md,
   },
   volumeControl: {
     width: 60,
-    height: 120,
-    backgroundColor: colors.background.secondary,
+    height: 200,
     borderRadius: borderRadius.xxxl,
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: spacing.lg,
+    // Enhanced 3D effect with multiple shadow layers
     elevation: 10,
     shadowColor: colors.background.primary,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.6,
+    shadowRadius: 15,
+    // Multiple shadow effect for 3D appearance
     borderWidth: 2,
     borderColor: colors.border.primary,
+    // Additional 3D styling
+    position: 'relative',
+    // Inner shadow effect using border gradients
+    borderTopWidth: 1,
+    borderTopColor: colors.border.secondary,
+    borderLeftWidth: 1,
+    borderLeftColor: colors.border.secondary,
+    borderRightWidth: 3,
+    borderRightColor: colors.background.primary,
+    borderBottomWidth: 3,
+    borderBottomColor: colors.background.primary,
+    // Transform for subtle 3D tilt
+    transform: [{ rotateX: '2deg' }, { rotateY: '1deg' }],
   },
   volumeText: {
     fontSize: typography.fontSize.sm,
@@ -496,14 +514,18 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     alignItems: 'center',
-    width: 120,
+    width: 200,
     gap: spacing.sm,
+    padding: spacing.md,
+    borderRadius: borderRadius.sm,
+    backgroundColor: colors.background.secondary,
+    boxShadow: `0 0 10px 0 ${colors.border.glowing}`,
   },
   functionButton: {
-    width: 50,
-    height: 50,
-    backgroundColor: colors.background.secondary,
-    borderRadius: borderRadius.xxl,
+    width: 80,
+    height: 80,
+    backgroundColor: colors.background.quinary,
+    borderRadius: borderRadius.sm,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 10,
@@ -515,20 +537,33 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderColor: colors.border.primary,
   },
   channelControl: {
-    width: 60,
-    height: 120,
-    backgroundColor: colors.background.secondary,
+    width: 65,
+    height: 200,
     borderRadius: borderRadius.xxxl,
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: spacing.lg,
+    paddingVertical: spacing.lg, // Enhanced 3D effect with multiple shadow layers
     elevation: 10,
     shadowColor: colors.background.primary,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.6,
+    shadowRadius: 15,
+    // Multiple shadow effect for 3D appearance
     borderWidth: 2,
     borderColor: colors.border.primary,
+    // Additional 3D styling
+    position: 'relative',
+    // Inner shadow effect using border gradients
+    borderTopWidth: 1,
+    borderTopColor: colors.border.secondary,
+    borderLeftWidth: 1,
+    borderLeftColor: colors.border.secondary,
+    borderRightWidth: 3,
+    borderRightColor: colors.background.primary,
+    borderBottomWidth: 3,
+    borderBottomColor: colors.background.primary,
+    // Transform for subtle 3D tilt
+    transform: [{ rotateX: '2deg' }, { rotateY: '1deg' }],
   },
   channelText: {
     fontSize: typography.fontSize.sm,

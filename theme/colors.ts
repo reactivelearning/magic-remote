@@ -9,9 +9,12 @@ export const colors = {
   
   // Background colors
   background: {
-    primary: '#232323',
-    secondary: '#3A3A3A',
-    tertiary: '#2a2a2a',
+    primary: '#000000FF',
+    secondary: '#121212FF',
+    tertiary: '#060606FF',
+    quaternary: '#1D1D1DFF', // 212121FF
+    quinary: '#2A2929FF',
+    senary: '#040303FF',
   },
   
   // Text colors
@@ -26,6 +29,8 @@ export const colors = {
     primary: '#ffffff30',
     secondary: '#ffffff20',
     accent: '#4ade80',
+    glowing: '#ffffff',
+    dark: '#000000',
   },
   
   // Button colors

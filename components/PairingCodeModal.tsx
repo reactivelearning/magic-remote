@@ -30,6 +30,7 @@ const PairingCodeModal: React.FC<PairingCodeModalProps> = ({
   const [pairingCode, setPairingCode] = useState('');
   const [isConnecting, setIsConnecting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [isInputFocused, setIsInputFocused] = useState(false);
   const inputRef = useRef<TextInput>(null);
 
   console.log('PairingCodeModal props:', { visible, deviceName });
@@ -47,18 +48,9 @@ const PairingCodeModal: React.FC<PairingCodeModalProps> = ({
     }
   }, [visible]);
 
-  const handlePairingCodeChange = (text: string) => {
-    // Only allow numbers and limit to 4 digits
-    const numericText = text.replace(/[^0-9]/g, '');
-    if (numericText.length <= 4) {
-      setPairingCode(numericText);
-      setErrorMessage('');
-    }
-  };
-
   const handleConnect = async () => {
-    if (pairingCode.length !== 4) {
-      setErrorMessage('Please enter a 4-digit pairing code');
+    if (pairingCode.length !== 6) {
+      setErrorMessage('Please enter a valid 6-digit pairing code');
       return;
     }
 
@@ -70,7 +62,7 @@ const PairingCodeModal: React.FC<PairingCodeModalProps> = ({
       await new Promise((resolve, reject) => {
         setTimeout(() => {
           // Simulate success (you can change this logic)
-          if (pairingCode === '1234') {
+          if (pairingCode === '123456') {
             resolve(true);
           } else {
             reject(new Error('Invalid pairing code'));
@@ -85,6 +77,23 @@ const PairingCodeModal: React.FC<PairingCodeModalProps> = ({
       // Failed
       setErrorMessage('Invalid pairing code. Please try again.');
       setIsConnecting(false);
+    }
+  };
+
+  const handlePairingCodeChange = (text: string) => {
+    // Only allow numbers and limit to 6 digits
+    const numericText = text.replace(/[^0-9]/g, '');
+    if (numericText.length <= 6) {
+      setPairingCode(numericText);
+      setErrorMessage('');
+      
+      // Auto-connect when 6 digits are entered
+      if (numericText.length === 6) {
+        // Small delay to let the user see the complete code
+        setTimeout(() => {
+          handleConnect();
+        }, 500);
+      }
     }
   };
 
@@ -112,7 +121,7 @@ const PairingCodeModal: React.FC<PairingCodeModalProps> = ({
   };
 
   const generateRandomCode = () => {
-    const randomCode = Math.floor(1000 + Math.random() * 9000).toString();
+    const randomCode = Math.floor(100000 + Math.random() * 900000).toString();
     setPairingCode(randomCode);
     setErrorMessage('');
   };
@@ -130,43 +139,47 @@ const PairingCodeModal: React.FC<PairingCodeModalProps> = ({
         <View style={styles.modalContainer}>
           {/* Header */}
           <View style={styles.header}>
-            <Icon name="cast" size={24} color={colors.primary.violet} />
-            <Text style={styles.title}>Pairing Required</Text>
+            <View style={styles.iconContainer}>
+              <Icon name="cast" size={24} color={colors.primary.violet} />
+            </View>
+            <Text style={styles.title}>Pairing with Device</Text>
           </View>
 
           {/* Device Info */}
           <View style={styles.deviceInfo}>
             <Text style={styles.deviceName}>{deviceName}</Text>
             <Text style={styles.instruction}>
-              Enter the 4-digit pairing code shown on your TV
+              Enter the pairing code shown on your TV
             </Text>
           </View>
 
           {/* Pairing Code Input */}
           <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Pairing Code</Text>
             <TextInput
               ref={inputRef}
               style={[
                 styles.codeInput,
-                errorMessage ? styles.codeInputError : null
+                errorMessage ? styles.codeInputError : null,
+                isInputFocused ? styles.codeInputFocused : null
               ]}
               value={pairingCode}
               onChangeText={handlePairingCodeChange}
-              placeholder="0000"
+              placeholder="000000"
               placeholderTextColor={colors.text.muted}
               keyboardType="numeric"
-              maxLength={4}
+              maxLength={6}
               editable={!isConnecting}
               selectTextOnFocus
+              onFocus={() => setIsInputFocused(true)}
+              onBlur={() => setIsInputFocused(false)}
             />
             {errorMessage ? (
               <Text style={styles.errorText}>{errorMessage}</Text>
             ) : null}
           </View>
 
-          {/* Quick Code Generator */}
-          <TouchableOpacity
+          {/* Quick Code Generator - Disabled for now */}
+          {/* <TouchableOpacity
             style={styles.generateButton}
             onPress={generateRandomCode}
             disabled={isConnecting}
@@ -174,7 +187,7 @@ const PairingCodeModal: React.FC<PairingCodeModalProps> = ({
           >
             <Icon name="settings" size={16} color={colors.text.secondary} />
             <Text style={styles.generateText}>Generate Test Code</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
 
           {/* Action Buttons */}
           <View style={styles.buttonContainer}>
@@ -191,28 +204,20 @@ const PairingCodeModal: React.FC<PairingCodeModalProps> = ({
               style={[
                 styles.button,
                 styles.connectButton,
-                (pairingCode.length !== 4 || isConnecting) && styles.connectButtonDisabled
+                (pairingCode.length !== 6 || isConnecting) && styles.connectButtonDisabled
               ]}
               onPress={handleConnect}
-              disabled={pairingCode.length !== 4 || isConnecting}
+              disabled={pairingCode.length !== 6 || isConnecting}
               activeOpacity={0.7}
             >
               {isConnecting ? (
                 <View style={styles.connectingContainer}>
-                  <Icon name="cast" size={16} color={colors.text.primary} />
                   <Text style={styles.connectButtonText}>Connecting...</Text>
                 </View>
               ) : (
                 <Text style={styles.connectButtonText}>Connect</Text>
               )}
             </TouchableOpacity>
-          </View>
-
-          {/* Help Text */}
-          <View style={styles.helpContainer}>
-            <Text style={styles.helpText}>
-              💡 Tip: The pairing code is usually displayed on your TV screen when you select this device.
-            </Text>
           </View>
         </View>
       </View>
@@ -250,6 +255,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: spacing.lg,
   },
+  iconContainer: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: colors.background.secondary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: spacing.sm,
+    borderWidth: 1,
+    borderColor: colors.border.secondary,
+  },
   title: {
     fontSize: typography.fontSize.lg,
     fontWeight: '700' as const,
@@ -262,26 +278,20 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xl,
   },
   deviceName: {
-    fontSize: typography.fontSize.md,
+    fontSize: typography.fontSize.xl,
     fontWeight: '600' as const,
     color: colors.text.primary,
     marginBottom: spacing.sm,
     textAlign: 'center',
   },
   instruction: {
-    fontSize: typography.fontSize.sm,
-    color: colors.text.secondary,
+    fontSize: typography.fontSize.md,
+    color: colors.text.primary,
     textAlign: 'center',
-    lineHeight: typography.lineHeight.normal,
+    marginBottom: spacing.sm,
   },
   inputContainer: {
     marginBottom: spacing.lg,
-  },
-  inputLabel: {
-    fontSize: typography.fontSize.sm,
-    fontWeight: '600' as const,
-    color: colors.text.primary,
-    marginBottom: spacing.sm,
   },
   codeInput: {
     backgroundColor: colors.background.tertiary,
@@ -298,6 +308,15 @@ const styles = StyleSheet.create({
   },
   codeInputError: {
     borderColor: colors.status.error,
+  },
+  codeInputFocused: {
+    borderColor: colors.primary.violet,
+    borderWidth: 3,
+    shadowColor: colors.primary.violet,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
   },
   errorText: {
     fontSize: typography.fontSize.sm,
@@ -360,19 +379,6 @@ const styles = StyleSheet.create({
   connectingContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  helpContainer: {
-    backgroundColor: colors.background.tertiary,
-    borderRadius: borderRadius.sm,
-    padding: spacing.md,
-    borderWidth: 1,
-    borderColor: colors.border.secondary,
-  },
-  helpText: {
-    fontSize: typography.fontSize.sm,
-    color: colors.text.secondary,
-    textAlign: 'center',
-    lineHeight: typography.lineHeight.normal,
   },
 });
 

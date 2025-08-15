@@ -1,5 +1,7 @@
 import React from 'react';
 import { Text } from 'react-native';
+import CastIcon from './CastIcon';
+import MicIcon from './MicIcon';
 
 interface IconProps {
   name: string;
@@ -9,6 +11,16 @@ interface IconProps {
 }
 
 const Icon: React.FC<IconProps> = ({ name, size = 24, color = '#ffffff', style = {} }) => {
+  // Special case for cast icon - use custom SVG component
+  if (name === 'cast') {
+    return <CastIcon size={size} color={color} style={style} />;
+  }
+
+  // Special case for mic icon - use custom SVG component
+  if (name === 'mic') {
+    return <MicIcon size={size} color={color} style={style} />;
+  }
+
   const iconMap: { [key: string]: string } = {
     // Power - using a more realistic power symbol
     power: '⏻',
@@ -21,8 +33,6 @@ const Icon: React.FC<IconProps> = ({ name, size = 24, color = '#ffffff', style =
     remove: '−',
     
     // Function buttons - using more realistic symbols
-    mic: '🎤',
-    cast: '📺',
     settings: '⚙️',
     mute: '🔇',
     
@@ -36,7 +46,7 @@ const Icon: React.FC<IconProps> = ({ name, size = 24, color = '#ffffff', style =
     arrowBack: '←',
     home: '🏠',
     apps: '⊞',
-    tv: '📺',
+    tv: '🖥️',
     
     // Directional controls
     up: '▲',
