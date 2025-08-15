@@ -33,7 +33,7 @@ const Icon: React.FC<IconProps> = ({ name, size = 24, color = '#ffffff', style =
     remove: '−',
     
     // Function buttons - using more realistic symbols
-    settings: '⚙️',
+    settings: '⚙',
     mute: '🔇',
     
     // Navigation arrows - using simple arrow symbols

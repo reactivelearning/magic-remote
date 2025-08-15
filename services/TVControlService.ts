@@ -1,9 +1,10 @@
 import { TVDevice } from './TVDiscoveryService';
 
 export interface RemoteCommand {
-  type: 'power' | 'volume' | 'channel' | 'navigation' | 'media' | 'input' | 'menu' | 'home' | 'back' | 'ok' | 'number';
+  type: 'power' | 'volume' | 'channel' | 'navigation' | 'media' | 'input' | 'menu' | 'home' | 'back' | 'ok' | 'number' | 'LAUNCH_APP';
   action: string;
   value?: string | number;
+  device?: string;
 }
 
 class TVControlService {
@@ -17,7 +18,7 @@ class TVControlService {
       console.log(`Connecting to ${device.name} at ${device.ipAddress}...`);
       
       // Simulate connection process
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      await new Promise<void>(resolve => setTimeout(resolve, 2000));
       
       // For now, we'll simulate successful connection
       // In a real implementation, you'd verify the pairing code and establish connection
@@ -50,6 +51,11 @@ class TVControlService {
 
     try {
       console.log(`Sending command: ${command.type} - ${command.action} to ${this.connectedDevice.name}`);
+      
+      // Handle app launching separately
+      if (command.type === 'LAUNCH_APP') {
+        return await this.launchApp(command.value as string);
+      }
       
       // Send command based on TV manufacturer
       const success = await this.sendCommandToTV(command);
@@ -386,6 +392,175 @@ class TVControlService {
    */
   getConnectedDevice(): TVDevice | null {
     return this.connectedDevice;
+  }
+
+  /**
+   * Launch an app on the connected TV
+   */
+  private async launchApp(appIdentifier: string): Promise<boolean> {
+    if (!this.connectedDevice) return false;
+
+    try {
+      console.log(`Launching app: ${appIdentifier} on ${this.connectedDevice.name}`);
+      
+      const { serviceType, ipAddress, port } = this.connectedDevice;
+
+      switch (serviceType) {
+        case 'samsung':
+          return await this.launchAppOnSamsung(appIdentifier, ipAddress, port);
+        case 'lg':
+          return await this.launchAppOnLG(appIdentifier, ipAddress, port);
+        case 'sony':
+          return await this.launchAppOnSony(appIdentifier, ipAddress, port);
+        case 'apple':
+          return await this.launchAppOnApple(appIdentifier, ipAddress, port);
+        case 'amazon':
+          return await this.launchAppOnAmazon(appIdentifier, ipAddress, port);
+        default:
+          return await this.launchAppGeneric(appIdentifier, ipAddress, port);
+      }
+    } catch (error) {
+      console.error('App launch error:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Launch app on Samsung TV
+   */
+  private async launchAppOnSamsung(appIdentifier: string, ipAddress: string, port?: number): Promise<boolean> {
+    try {
+      const url = `http://${ipAddress}:${port || 8001}/api/v2/applications/${appIdentifier}`;
+      
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          method: 'POST',
+          body: JSON.stringify({
+            Cmd: 'Click',
+            DataOfCmd: appIdentifier,
+            Option: 'false',
+            TypeOfRemote: 'SendRemoteKey'
+          })
+        }),
+      });
+
+      return response.ok;
+    } catch (error) {
+      console.error('Samsung app launch error:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Launch app on LG TV
+   */
+  private async launchAppOnLG(appIdentifier: string, ipAddress: string, port?: number): Promise<boolean> {
+    try {
+      const url = `http://${ipAddress}:${port || 3000}/launch/${appIdentifier}`;
+      
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      return response.ok;
+    } catch (error) {
+      console.error('LG app launch error:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Launch app on Sony TV
+   */
+  private async launchAppOnSony(appIdentifier: string, ipAddress: string, port?: number): Promise<boolean> {
+    try {
+      const url = `http://${ipAddress}:${port || 52323}/sony/appControl`;
+      
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          method: 'setActiveApp',
+          params: [{ uri: appIdentifier }],
+          id: 1,
+          version: '1.0'
+        }),
+      });
+
+      return response.ok;
+    } catch (error) {
+      console.error('Sony app launch error:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Launch app on Apple TV
+   */
+  private async launchAppOnApple(appIdentifier: string, ipAddress: string, port?: number): Promise<boolean> {
+    try {
+      const url = `http://${ipAddress}:${port || 3689}/launch`;
+      
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          app: appIdentifier
+        }),
+      });
+
+      return response.ok;
+    } catch (error) {
+      console.error('Apple app launch error:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Launch app on Amazon Fire TV
+   */
+  private async launchAppOnAmazon(appIdentifier: string, ipAddress: string, port?: number): Promise<boolean> {
+    try {
+      const url = `http://${ipAddress}:${port || 8008}/apps/${appIdentifier}`;
+      
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      return response.ok;
+    } catch (error) {
+      console.error('Amazon app launch error:', error);
+      return false;
+    }
+  }
+
+  /**
+   * Launch app on generic TV (fallback)
+   */
+  private async launchAppGeneric(appIdentifier: string, ipAddress: string, port?: number): Promise<boolean> {
+    try {
+      // For now, simulate successful app launch
+      console.log(`Generic app launch: ${appIdentifier} on ${ipAddress}:${port}`);
+      await new Promise<void>(resolve => setTimeout(resolve, 1000));
+      return true;
+    } catch (error) {
+      console.error('Generic app launch error:', error);
+      return false;
+    }
   }
 
   /**

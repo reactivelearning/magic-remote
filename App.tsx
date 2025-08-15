@@ -29,6 +29,7 @@ import GradientView from './components/GradientView';
 import PairingCodeModal from './components/PairingCodeModal';
 import FloatingConnectButton from './components/FloatingConnectButton';
 import ConnectDevicePopup from './components/ConnectDevicePopup';
+import AppsModal from './components/AppsModal';
 import { colors, spacing, borderRadius, typography } from './theme';
 import TVControlService, { RemoteCommand } from './services/TVControlService';
 import { TVDevice } from './services/TVDiscoveryService';
@@ -65,6 +66,7 @@ function AppContent() {
   const [isDeviceScannerVisible, setIsDeviceScannerVisible] = useState(false);
   const [connectedDevice, setConnectedDevice] = useState<TVDevice | null>(null);
   const [showConnectDevicePopup, setShowConnectDevicePopup] = useState(false);
+  const [isAppsModalVisible, setIsAppsModalVisible] = useState(false);
   
   // Test state for PairingCodeModal
   const [showTestPairingModal, setShowTestPairingModal] = useState(false);
@@ -72,6 +74,11 @@ function AppContent() {
   const handleRemoteAction = async (action: string) => {
     if (action === 'Cast') {
       setIsDeviceScannerVisible(true);
+      return;
+    }
+
+    if (action === 'Apps') {
+      setIsAppsModalVisible(true);
       return;
     }
 
@@ -377,6 +384,12 @@ function AppContent() {
         visible={isDeviceScannerVisible}
         onClose={() => setIsDeviceScannerVisible(false)}
         onDeviceSelect={handleDeviceSelect}
+      />
+
+      {/* Apps Modal */}
+      <AppsModal
+        visible={isAppsModalVisible}
+        onClose={() => setIsAppsModalVisible(false)}
       />
 
       {/* Floating Connect Button - Shows when no device is connected */}

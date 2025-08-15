@@ -32,6 +32,7 @@
     "@react-native/new-app-screen": "0.81.0",
     "react": "19.1.0",
     "react-native": "0.81.0",
+    "react-native-gesture-handler": "^2.28.0",
     "react-native-heroicons": "^4.0.0",
     "react-native-network-info": "^5.2.1",
     "react-native-safe-area-context": "^5.5.2",
