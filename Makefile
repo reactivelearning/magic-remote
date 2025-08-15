@@ -59,6 +59,10 @@ run-android:
 	@echo "Running on Android..."
 	npm run android
 
+run-android-device:
+	@echo "Running on Android..."
+	 npm run android:device
+
 run-ios:
 	@echo "Running on iOS..."
 	npm run ios
