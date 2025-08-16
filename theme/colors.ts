@@ -13,7 +13,7 @@ export const colors = {
     secondary: '#121212FF',
     tertiary: '#060606FF',
     quaternary: '#1D1D1DFF', // 212121FF
-    quinary: '#2A2929FF',
+    quinary: '#222222FF',
     senary: '#040303FF',
   },
   

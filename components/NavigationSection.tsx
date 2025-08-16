@@ -199,7 +199,6 @@ const styles = StyleSheet.create({
   navArrow: {
     width: 44,
     height: 44,
-    backgroundColor: colors.background.secondary,
     borderRadius: borderRadius.xl,
     justifyContent: 'center',
     alignItems: 'center',

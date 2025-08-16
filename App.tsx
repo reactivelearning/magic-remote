@@ -51,8 +51,8 @@ function App() {
     <SafeAreaProvider>
       <StatusBar 
         barStyle="light-content"
-        backgroundColor={colors.background.primary}
-        translucent={true}
+        backgroundColor={colors.background.quaternary}
+        translucent={false}
       />
       <AppContent />
     </SafeAreaProvider>
@@ -230,7 +230,7 @@ function AppContent() {
       <View style={styles.centralSection}>
         {/* Volume Control - now matches Channel Control exactly */}
         <TouchableOpacity
-          style={styles.volumeControl}
+          style={styles.volChControl}
           onPress={() => handleRemoteAction('Volume')}
           activeOpacity={0.7}
         >
@@ -277,7 +277,7 @@ function AppContent() {
 
         {/* Channel Control */}
         <TouchableOpacity
-          style={styles.channelControl}
+          style={styles.volChControl}
           onPress={() => handleRemoteAction('Channel')}
           activeOpacity={0.7}
         >
@@ -442,7 +442,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     shadowRadius: 10,
     borderWidth: 2,
     borderColor: colors.border.glowing,
-    boxShadow: `0 0 10px 0 ${colors.border.glowing}`,
+    boxShadow: `0 0 1px 0 ${colors.border.glowing}`,
   },
   menuButton: {
     paddingHorizontal: spacing.lg,
@@ -459,7 +459,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
   },
   menuText: {
     color: colors.text.primary,
-    fontSize: typography.fontSize.sm,
+    fontSize: typography.fontSize.md,
     fontWeight: '700' as const,
     letterSpacing: typography.letterSpacing.wide,
   },
@@ -486,7 +486,8 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     paddingHorizontal: spacing.xl,
     paddingVertical: spacing.md,
   },
-  volumeControl: {
+  volChControl: {
+    backgroundColor: colors.background.quaternary,
     width: 60,
     height: 200,
     borderRadius: borderRadius.xxxl,
@@ -514,7 +515,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderBottomWidth: 3,
     borderBottomColor: colors.background.primary,
     // Transform for subtle 3D tilt
-    transform: [{ rotateX: '2deg' }, { rotateY: '1deg' }],
+    // transform: [{ rotateX: '2deg' }, { rotateY: '1deg' }],
   },
   volumeText: {
     fontSize: typography.fontSize.sm,
@@ -532,7 +533,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     padding: spacing.md,
     borderRadius: borderRadius.sm,
     backgroundColor: colors.background.secondary,
-    boxShadow: `0 0 10px 0 ${colors.border.glowing}`,
+    borderWidth: 1,
   },
   functionButton: {
     width: 80,
@@ -549,35 +550,6 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.border.primary,
   },
-  channelControl: {
-    width: 65,
-    height: 200,
-    borderRadius: borderRadius.xxxl,
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingVertical: spacing.lg, // Enhanced 3D effect with multiple shadow layers
-    elevation: 10,
-    shadowColor: colors.background.primary,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.6,
-    shadowRadius: 15,
-    // Multiple shadow effect for 3D appearance
-    borderWidth: 2,
-    borderColor: colors.border.primary,
-    // Additional 3D styling
-    position: 'relative',
-    // Inner shadow effect using border gradients
-    borderTopWidth: 1,
-    borderTopColor: colors.border.secondary,
-    borderLeftWidth: 1,
-    borderLeftColor: colors.border.secondary,
-    borderRightWidth: 3,
-    borderRightColor: colors.background.primary,
-    borderBottomWidth: 3,
-    borderBottomColor: colors.background.primary,
-    // Transform for subtle 3D tilt
-    transform: [{ rotateX: '2deg' }, { rotateY: '1deg' }],
-  },
   channelText: {
     fontSize: typography.fontSize.sm,
     color: colors.text.primary,
@@ -585,6 +557,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     letterSpacing: typography.letterSpacing.wide,
   },
   bottomSection: {
+    backgroundColor: colors.background.quaternary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.xl,
@@ -623,6 +596,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderColor: colors.border.primary,
   },
   bottomFunctions: {
+    backgroundColor: colors.background.quaternary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.xl,

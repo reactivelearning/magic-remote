@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   },
   trackpad: {
     flex: 1,
-    backgroundColor: colors.background.secondary,
+    backgroundColor: colors.background.quaternary,
     borderRadius: borderRadius.lg,
     flexDirection: 'row',
     elevation: 10,

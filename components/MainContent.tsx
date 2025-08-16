@@ -3,6 +3,7 @@ import { View, StyleSheet } from 'react-native';
 import TrackpadSection from './TrackpadSection';
 import DirectionalController from './DirectionalController';
 import NumericKeyboard from './NumericKeyboard';
+import { colors } from '../theme';
 
 interface MainContentProps {
   currentPage: number;
@@ -25,15 +26,15 @@ const MainContent: React.FC<MainContentProps> = ({
     switch (currentPage) {
       case 1:
         return (
-          <TrackpadSection
-            onScrollUp={onScrollUp}
-            onScrollDown={onScrollDown}
+          <DirectionalController
+            onDirection={onDirection}
           />
         );
       case 2:
         return (
-          <DirectionalController
-            onDirection={onDirection}
+          <TrackpadSection
+            onScrollUp={onScrollUp}
+            onScrollDown={onScrollDown}
           />
         );
       case 3:
@@ -63,6 +64,7 @@ const MainContent: React.FC<MainContentProps> = ({
 const styles = StyleSheet.create({
   mainContent: {
     flex: 1,
+    backgroundColor: colors.background.quaternary
   },
 });
 
