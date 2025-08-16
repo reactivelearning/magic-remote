@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, ViewStyle, StyleSheet } from 'react-native';
 import { useResponsive } from '../utils/useResponsive';
-import { spacing, layout } from '../theme';
+import { spacing } from '../theme';
 
 interface ResponsiveContainerProps {
   children: React.ReactNode;

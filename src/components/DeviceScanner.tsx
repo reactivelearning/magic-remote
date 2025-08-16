@@ -30,6 +30,7 @@ const DeviceScanner: React.FC<DeviceScannerProps> = ({
   const [devices, setDevices] = useState<TVDevice[]>([]);
   const [showPairingModal, setShowPairingModal] = useState(false);
   const [selectedDevice, setSelectedDevice] = useState<TVDevice | null>(null);
+  const [pressedDeviceId, setPressedDeviceId] = useState<string | null>(null);
   const scanProgress = new Animated.Value(0);
 
   // Real device discovery
@@ -153,15 +154,27 @@ const DeviceScanner: React.FC<DeviceScannerProps> = ({
   };
 
   const renderDeviceItem = (device: TVDevice) => (
-    <TouchableOpacity
+    <Animated.View
       key={device.id}
       style={[
         styles.deviceItem,
-        device.isConnected && styles.connectedDeviceItem
+        device.isConnected && styles.connectedDeviceItem,
+        {
+          transform: [
+            {
+              scale: pressedDeviceId === device.id ? 0.98 : 1,
+            },
+          ],
+        },
       ]}
-      onPress={() => handleDevicePress(device)}
-      activeOpacity={0.7}
     >
+      <TouchableOpacity
+        style={styles.deviceTouchable}
+        onPress={() => handleDevicePress(device)}
+        onPressIn={() => setPressedDeviceId(device.id)}
+        onPressOut={() => setPressedDeviceId(null)}
+        activeOpacity={1}
+      >
       <View style={styles.deviceInfo}>
         <Text style={styles.deviceName}>{device.name}</Text>
         <Text style={styles.deviceType}>{device.type}</Text>
@@ -181,7 +194,8 @@ const DeviceScanner: React.FC<DeviceScannerProps> = ({
           <Icon name="chevronRight" size={20} color={colors.text.secondary} />
         )}
       </View>
-    </TouchableOpacity>
+      </TouchableOpacity>
+    </Animated.View>
   );
 
   return (
@@ -340,6 +354,12 @@ const styles = StyleSheet.create({
   connectedDeviceItem: {
     borderColor: colors.status.success,
     borderWidth: 2,
+  },
+  deviceTouchable: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   deviceInfo: {
     flex: 1,

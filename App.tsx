@@ -578,7 +578,7 @@ const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
   volChControl: {
     backgroundColor: colors.background.primary,
     width: 60,
-    height: 200,
+    height: 180,
     borderRadius: borderRadius.xxxl,
     justifyContent: 'space-between',
     alignItems: 'center',

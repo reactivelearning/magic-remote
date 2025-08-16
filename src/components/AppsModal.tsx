@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -6,13 +6,12 @@ import {
   ScrollView,
   StyleSheet,
   Alert,
-  Image,
+  Animated,
 } from 'react-native';
 import Modal from './Modal';
 import Button from './Button';
-import ResponsiveGrid from './ResponsiveGrid';
 import { colors, spacing, borderRadius, typography } from '../theme';
-import { modalStyles, textStyles } from '../theme/sharedStyles';
+import { modalStyles } from '../theme/sharedStyles';
 import TVControlService from '../services/TVControlService';
 import { App, AppsModalProps } from '../types';
 import Icon from './Icon';
@@ -24,6 +23,8 @@ const AppsModal: React.FC<AppsModalProps> = ({
   onClose,
 }) => {
   const [selectedApp, setSelectedApp] = useState<App | null>(null);
+  const [pressedAppId, setPressedAppId] = useState<string | null>(null);
+  const scaleAnim = useRef(new Animated.Value(1)).current;
 
   // Sample apps data - in a real app, this would come from the TV or be configurable
   const apps: App[] = [
@@ -154,6 +155,9 @@ const AppsModal: React.FC<AppsModalProps> = ({
     }
   ];
 
+  console.log('AppsModal rendered with visible:', visible);
+  console.log('Apps array length:', apps.length);
+
   const handleAppPress = async (app: App) => {
     setSelectedApp(app);
     
@@ -201,36 +205,38 @@ const AppsModal: React.FC<AppsModalProps> = ({
     }
   };
 
-  const renderAppItem = (app: App) => (
-    <TouchableOpacity
-      key={app.id}
-      style={[
-        styles.appItem,
-        selectedApp?.id === app.id && styles.appItemSelected
-      ]}
-      onPress={() => handleAppPress(app)}
-      activeOpacity={0.7}
-      disabled={selectedApp !== null}
-    >
+  const renderAppItem = (app: App) => {
+    console.log('Rendering app item:', app.name, app.id);
+    return (
+      <Animated.View
+        key={app.id}
+        style={[
+          styles.appItem,
+          selectedApp?.id === app.id && styles.appItemSelected,
+          {
+            transform: [
+              {
+                scale: pressedAppId === app.id ? 0.95 : 1,
+              },
+            ],
+          },
+        ]}
+      >
+      <TouchableOpacity
+        style={styles.appTouchable}
+        onPress={() => handleAppPress(app)}
+        onPressIn={() => setPressedAppId(app.id)}
+        onPressOut={() => setPressedAppId(null)}
+        activeOpacity={1}
+        disabled={selectedApp !== null}
+      >
       <View style={styles.appIconContainer}>
-        {app.imagePath ? (
-          // Use downloaded app logo image
-          <Image 
-            source={app.imagePath}
-            style={[
-              styles.appIconImage,
-              selectedApp?.id === app.id && styles.appIconImageSelected
-            ]}
-            resizeMode="contain"
-          />
-        ) : (
-          // Fallback to Icon component
-          <Icon 
-            name={app.icon} 
-            size={32} 
-            color={selectedApp?.id === app.id ? colors.primary.violet : colors.text.primary} 
-          />
-        )}
+        {/* Temporarily use Icon component for all apps */}
+        <Icon 
+          name={app.icon} 
+          size={32} 
+          color={selectedApp?.id === app.id ? colors.primary.violet : colors.text.primary} 
+        />
       </View>
       <Text style={[
         styles.appName,
@@ -238,9 +244,13 @@ const AppsModal: React.FC<AppsModalProps> = ({
       ]}>
         {app.name}
       </Text>
-    </TouchableOpacity>
-  );
+      </TouchableOpacity>
+    </Animated.View>
+    );
+  };
 
+  console.log('AppsModal main render - visible:', visible);
+  
   return (
     <Modal visible={visible} onClose={onClose}>
       {/* Header */}
@@ -253,9 +263,9 @@ const AppsModal: React.FC<AppsModalProps> = ({
             style={styles.appsContainer}
             showsVerticalScrollIndicator={false}
           >
-            <ResponsiveGrid spacing={16}>
+            <View style={styles.appsGrid}>
               {apps.map(renderAppItem)}
-            </ResponsiveGrid>
+            </View>
           </ScrollView>
 
           {/* Close Button */}
@@ -285,10 +295,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border.secondary,
     elevation: 5,
-    shadowColor: colors.shadow.primary,
+    shadowColor: colors.background.primary,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.3,
     shadowRadius: 4,
+  },
+  appTouchable: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '100%',
   },
   appItemSelected: {
     backgroundColor: colors.primary.violet,
@@ -301,13 +317,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  appIconImage: {
-    width: 32,
-    height: 32,
-  },
-  appIconImageSelected: {
-    opacity: 0.8,
-  },
+
   appName: {
     fontSize: typography.fontSize.sm,
     fontWeight: '600' as const,

@@ -2,9 +2,10 @@
 export const colors = {
   // Primary gradient colors
   primary: {
+    default: '#7A67F1',
     blue: '#534DFC',
     purple: '#9D5CEF',
-    violet: '#7A67F1',
+    violet: '#7A67F1'
   },
   
   // Background colors
@@ -35,9 +36,9 @@ export const colors = {
   
   // Button colors
   button: {
-    primary: '#222238FF',
+    primary: '#171724FF',
     secondary: '#252547FF',
-    accent: '#8b5cf6',
+    accent: '#1D025EFF',
     danger: '#ff4444',
   },
   

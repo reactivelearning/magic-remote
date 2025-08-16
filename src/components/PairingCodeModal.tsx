@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
     color: colors.text.secondary,
   },
   connectButton: {
-    backgroundColor: colors.primary.violet,
+    backgroundColor: colors.primary.default,
     elevation: 5,
     shadowColor: colors.background.primary,
     shadowOffset: { width: 0, height: 2 },
