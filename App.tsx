@@ -21,10 +21,10 @@ import {
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
 import DeviceScanner from './src/components/DeviceScanner';
-import NavigationSection from './src/components/NavigationSection';
+import TabNavigation from './src/components/TabNavigation';
 import MainContent from './src/components/MainContent';
 import Icon from './src/components/Icon';
-import GradientView from './src/components/GradientView';
+
 import PairingCodeModal from './src/components/PairingCodeModal';
 import FloatingConnectButton from './src/components/FloatingConnectButton';
 import ConnectDevicePopup from './src/components/ConnectDevicePopup';
@@ -143,13 +143,7 @@ function AppContent() {
     setCurrentPage(page);
   };
 
-  const handleNavigation = (direction: 'previous' | 'next') => {
-    if (direction === 'previous') {
-      setCurrentPage(prev => prev > 1 ? prev - 1 : 3);
-    } else {
-      setCurrentPage(prev => prev < 3 ? prev + 1 : 1);
-    }
-  };
+
 
   const handleScrollUp = () => {
     handleRemoteAction('Scroll Up');
@@ -194,10 +188,7 @@ function AppContent() {
   const styles = getStyles(safeAreaInsets);
 
   return (
-    <GradientView
-      colors={colors.gradients.background}
-      style={styles.container}
-    >
+    <View style={[styles.container, { backgroundColor: colors.background.primary }]}>
       {/* Top Control Section */}
       <View style={styles.topSection}>
         <TouchableOpacity
@@ -286,11 +277,10 @@ function AppContent() {
         </TouchableOpacity>
       </View>
 
-      {/* Navigation Section */}
-      <NavigationSection
-        currentPage={currentPage}
-        onPageChange={handlePageChange}
-        onNavigation={handleNavigation}
+      {/* Tab Navigation */}
+      <TabNavigation
+        currentTab={currentPage}
+        onTabChange={handlePageChange}
       />
 
       {/* Main Content Section */}
@@ -406,7 +396,7 @@ function AppContent() {
           setIsDeviceScannerVisible(true);
         }}
       />
-    </GradientView>
+    </View>
   );
 }
 
@@ -420,7 +410,6 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     paddingRight: safeAreaInsets.right,
   },
   topSection: {
-    backgroundColor: colors.background.primary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -478,7 +467,6 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderColor: colors.border.primary,
   },
   centralSection: {
-    backgroundColor: colors.background.primary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -553,7 +541,6 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     letterSpacing: typography.letterSpacing.wide,
   },
   bottomSection: {
-    backgroundColor: colors.background.primary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.xl,
@@ -592,7 +579,6 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderColor: colors.border.primary,
   },
   bottomFunctions: {
-    backgroundColor: colors.background.primary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.xl,

@@ -189,7 +189,6 @@ const NavigationSection: React.FC<NavigationSectionProps> = ({
 
 const styles = StyleSheet.create({
   navigationSection: {
-    backgroundColor: colors.background.primary,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -205,7 +204,7 @@ const styles = StyleSheet.create({
     marginHorizontal: spacing.md,
     // Enhanced 3D effect
     elevation: 12,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.5,
     shadowRadius: 8,

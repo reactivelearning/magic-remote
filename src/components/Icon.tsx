@@ -73,6 +73,11 @@ const Icon: React.FC<IconProps> = ({ name, size = 24, color = '#ffffff', style =
     
     // Help icon
     help: '?',
+    
+    // Tab navigation icons
+    trackpad: '⬚',
+    directional: '⬟',
+    numeric: '⌨',
   };
 
   return (

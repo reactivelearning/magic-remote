@@ -8,6 +8,7 @@ export const colors = {
   },
   
   // Background colors
+  // original bg color #12121F
   background: {
     primary: '#12121F',
     secondary: '#242438',

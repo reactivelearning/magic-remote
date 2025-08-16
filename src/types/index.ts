@@ -43,9 +43,9 @@ export interface RemoteCommand {
 }
 
 // Navigation types
-export interface NavigationSectionProps {
-  currentPage: number;
-  onPageChange: (page: number) => void;
+export interface TabNavigationProps {
+  currentTab: number;
+  onTabChange: (tab: number) => void;
 }
 
 // Trackpad types
