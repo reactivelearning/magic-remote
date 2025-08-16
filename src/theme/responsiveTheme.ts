@@ -56,51 +56,7 @@ export const borderRadius = {
   full: 9999,
 };
 
-// Responsive button sizes
-export const buttonSizes = {
-  small: {
-    ...responsiveButtonSize.small,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    fontSize: typography.fontSize.sm,
-  },
-  medium: {
-    ...responsiveButtonSize.medium,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
-    fontSize: typography.fontSize.md,
-  },
-  large: {
-    ...responsiveButtonSize.large,
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.lg,
-    fontSize: typography.fontSize.lg,
-  },
-};
 
-// Responsive layout adjustments
-export const layout = {
-  // Container padding based on device size
-  containerPadding: isTablet ? spacing.xl : spacing.lg,
-  
-  // Section spacing based on device size
-  sectionSpacing: isTablet ? spacing.xxl : spacing.xl,
-  
-  // Button spacing based on device size
-  buttonSpacing: isSmallDevice ? spacing.sm : spacing.md,
-  
-  // Modal padding based on device size
-  modalPadding: isTablet ? spacing.xxl : spacing.xl,
-  
-  // Grid columns based on device size
-  gridColumns: isTablet ? 4 : isSmallDevice ? 2 : 3,
-  
-  // Card dimensions based on device size
-  cardDimensions: {
-    width: isTablet ? '48%' : '100%',
-    height: isTablet ? 120 : 100,
-  },
-};
 
 // Responsive shadows
 export const shadows = {
@@ -131,7 +87,5 @@ export default {
   spacing,
   typography,
   borderRadius,
-  buttonSizes,
-  layout,
   shadows,
 };

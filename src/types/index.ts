@@ -48,27 +48,6 @@ export interface TabNavigationProps {
   onTabChange: (tab: number) => void;
 }
 
-// Trackpad types
-export interface TrackpadSectionProps {
-  currentPage: number;
-}
-
-// Directional controller types
-export interface DirectionalControllerProps {
-  onDirectionPress: (direction: 'up' | 'down' | 'left' | 'right' | 'ok') => void;
-}
-
-// Numeric keyboard types
-export interface NumericKeyboardProps {
-  onNumberPress: (number: string) => void;
-}
-
-// Main content types
-export interface MainContentProps {
-  currentPage: number;
-  onRemoteAction: (action: RemoteAction) => void;
-}
-
 // Floating connect button types
 export interface FloatingConnectButtonProps {
   onPress: () => void;

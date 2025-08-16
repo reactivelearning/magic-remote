@@ -7,7 +7,6 @@ import {
   View,
 } from 'react-native';
 import Icon from './Icon';
-import GradientView from './GradientView';
 import { colors, spacing, borderRadius, typography } from '../theme';
 
 interface FloatingConnectButtonProps {
@@ -95,21 +94,16 @@ const FloatingConnectButton: React.FC<FloatingConnectButtonProps> = ({
           },
         ]}
       >
-        <GradientView
-          colors={colors.gradients.secondary}
-          style={styles.gradientContainer}
+        <TouchableOpacity
+          style={styles.touchable}
+          onPress={onPress}
+          onPressIn={handlePressIn}
+          onPressOut={handlePressOut}
+          activeOpacity={1}
         >
-          <TouchableOpacity
-            style={styles.touchable}
-            onPress={onPress}
-            onPressIn={handlePressIn}
-            onPressOut={handlePressOut}
-            activeOpacity={1}
-          >
-            
-            <Text style={styles.text}>Connect to your TV</Text>
-          </TouchableOpacity>
-        </GradientView>
+          <Icon name="cast" size={20} color={colors.text.primary} style={styles.iconContainer} />
+          <Text style={styles.text}>Connect to your TV</Text>
+        </TouchableOpacity>
       </Animated.View>
     </Animated.View>
   );
@@ -135,14 +129,12 @@ const styles = StyleSheet.create({
     borderColor: colors.primary.violet,
     overflow: 'hidden',
   },
-  gradientContainer: {
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.lg,
-  },
   touchable: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: spacing.xl,
+    paddingVertical: spacing.lg,
   },
   iconContainer: {
     marginRight: spacing.sm,

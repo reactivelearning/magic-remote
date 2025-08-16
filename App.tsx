@@ -22,14 +22,13 @@ import {
 } from 'react-native-safe-area-context';
 import DeviceScanner from './src/components/DeviceScanner';
 import TabNavigation from './src/components/TabNavigation';
-import MainContent from './src/components/MainContent';
 import Icon from './src/components/Icon';
 
 import PairingCodeModal from './src/components/PairingCodeModal';
 import FloatingConnectButton from './src/components/FloatingConnectButton';
 import ConnectDevicePopup from './src/components/ConnectDevicePopup';
 import AppsModal from './src/components/AppsModal';
-import { colors, spacing, borderRadius, typography, layout, shadows } from './src/theme';
+import { colors, spacing, borderRadius, typography, shadows } from './src/theme';
 import { useResponsive } from './src/utils/useResponsive';
 import TVControlService, { RemoteCommand } from './src/services/TVControlService';
 import { TVDevice } from './src/services/TVDiscoveryService';
@@ -147,34 +146,7 @@ function AppContent() {
 
 
 
-  const handleScrollUp = () => {
-    handleRemoteAction('Scroll Up');
-  };
 
-  const handleScrollDown = () => {
-    handleRemoteAction('Scroll Down');
-  };
-
-  const handleDirection = (direction: 'up' | 'down' | 'left' | 'right' | 'ok') => {
-    handleRemoteAction(direction.toUpperCase());
-  };
-
-  const handleNumberPress = (number: number) => {
-    // For number keys, we need to send the actual number
-    if (TVControlService.isConnected()) {
-      TVControlService.sendCommand({
-        type: 'number',
-        action: 'number',
-        value: number.toString()
-      });
-    } else {
-      Alert.alert('No Device Connected', 'Please connect to a TV first.');
-    }
-  };
-
-  const handleFunctionPress = (functionKey: string) => {
-    handleRemoteAction(`Function ${functionKey}`);
-  };
 
   // Test functions for PairingCodeModal
   const handleTestPairingSuccess = (deviceName: string) => {
@@ -285,15 +257,7 @@ function AppContent() {
         onTabChange={handlePageChange}
       />
 
-      {/* Main Content Section */}
-      <MainContent
-        currentPage={currentPage}
-        onScrollUp={handleScrollUp}
-        onScrollDown={handleScrollDown}
-        onDirection={handleDirection}
-        onNumberPress={handleNumberPress}
-        onFunctionPress={handleFunctionPress}
-      />
+
 
       {/* Bottom Control Section */}
       <View style={styles.bottomSection}>
@@ -483,28 +447,13 @@ const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: spacing.lg,
-    // Enhanced 3D effect with multiple shadow layers
-    elevation: 10,
+    elevation: 8,
     shadowColor: colors.shadow.primary,
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.6,
-    shadowRadius: 15,
-    // Multiple shadow effect for 3D appearance
-    borderWidth: 2,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    borderWidth: 1,
     borderColor: colors.border.primary,
-    // Additional 3D styling
-    position: 'relative',
-    // Inner shadow effect using border gradients
-    borderTopWidth: 1,
-    borderTopColor: colors.border.secondary,
-    borderLeftWidth: 1,
-    borderLeftColor: colors.border.secondary,
-    borderRightWidth: 3,
-    borderRightColor: colors.border.sharp,
-    borderBottomWidth: 3,
-    borderBottomColor: colors.border.sharp,
-    // Transform for subtle 3D tilt
-    // transform: [{ rotateX: '2deg' }, { rotateY: '1deg' }],
   },
   volumeText: {
     fontSize: typography.fontSize.sm,
@@ -519,7 +468,6 @@ const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
     alignItems: 'center',
     width: 200,
     gap: spacing.sm,
-    padding: spacing.sm,
   },
   functionButton: {
     width: 80,

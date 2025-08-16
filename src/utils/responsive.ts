@@ -15,7 +15,7 @@ export const isTablet = SCREEN_WIDTH >= 768;
 
 // Responsive scaling
 const scale = SCREEN_WIDTH / 375; // Base width (iPhone X)
-const verticalScale = SCREEN_HEIGHT / 812; // Base height (iPhone X)
+const verticalScaleSize = SCREEN_HEIGHT / 812; // Base height (iPhone X)
 
 export const horizontalScale = (size: number) => {
   const newSize = size * scale;
@@ -26,7 +26,7 @@ export const horizontalScale = (size: number) => {
 };
 
 export const verticalScale = (size: number) => {
-  const newSize = size * verticalScale;
+  const newSize = size * verticalScaleSize;
   if (Platform.OS === 'ios') {
     return Math.round(PixelRatio.roundToNearestPixel(newSize));
   }
