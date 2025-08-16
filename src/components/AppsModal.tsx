@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import Modal from './Modal';
 import Button from './Button';
+import ResponsiveGrid from './ResponsiveGrid';
 import { colors, spacing, borderRadius, typography } from '../theme';
 import { modalStyles, textStyles } from '../theme/sharedStyles';
 import TVControlService from '../services/TVControlService';
@@ -251,9 +252,10 @@ const AppsModal: React.FC<AppsModalProps> = ({
           <ScrollView 
             style={styles.appsContainer}
             showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.appsGrid}
           >
-            {apps.map(renderAppItem)}
+            <ResponsiveGrid spacing={16}>
+              {apps.map(renderAppItem)}
+            </ResponsiveGrid>
           </ScrollView>
 
           {/* Close Button */}

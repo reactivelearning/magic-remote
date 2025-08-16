@@ -29,7 +29,8 @@ import PairingCodeModal from './src/components/PairingCodeModal';
 import FloatingConnectButton from './src/components/FloatingConnectButton';
 import ConnectDevicePopup from './src/components/ConnectDevicePopup';
 import AppsModal from './src/components/AppsModal';
-import { colors, spacing, borderRadius, typography } from './src/theme';
+import { colors, spacing, borderRadius, typography, layout, shadows } from './src/theme';
+import { useResponsive } from './src/utils/useResponsive';
 import TVControlService, { RemoteCommand } from './src/services/TVControlService';
 import { TVDevice } from './src/services/TVDiscoveryService';
 
@@ -61,6 +62,7 @@ function App() {
 // App Content Component
 function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
+  const responsive = useResponsive();
   const [currentPage, setCurrentPage] = useState(1);
   const [isDeviceScannerVisible, setIsDeviceScannerVisible] = useState(false);
   const [connectedDevice, setConnectedDevice] = useState<TVDevice | null>(null);
@@ -185,7 +187,7 @@ function AppContent() {
     setShowTestPairingModal(false);
   };
 
-  const styles = getStyles(safeAreaInsets);
+  const styles = getStyles(safeAreaInsets, responsive);
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background.primary }]}>
@@ -401,7 +403,7 @@ function AppContent() {
 }
 
 // Styles
-const getStyles = (safeAreaInsets: any) => StyleSheet.create({
+const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
   container: {
     flex: 1,
     paddingTop: safeAreaInsets.top,
@@ -413,12 +415,12 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.lg,
+    paddingHorizontal: responsive.isTablet ? spacing.xxl : spacing.xl,
+    paddingVertical: responsive.isTablet ? spacing.xl : spacing.lg,
   },
   powerButton: {
-    width: 50,
-    height: 50,
+    width: responsive.isTablet ? 60 : 50,
+    height: responsive.isTablet ? 60 : 50,
     backgroundColor: colors.button.primary,
     borderRadius: borderRadius.xxl,
     justifyContent: 'center',
