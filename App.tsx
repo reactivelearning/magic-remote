@@ -70,6 +70,23 @@ function AppContent() {
   
   // Test state for PairingCodeModal
   const [showTestPairingModal, setShowTestPairingModal] = useState(false);
+  
+  // Interactive button states
+  const [powerPressed, setPowerPressed] = useState(false);
+  const [menuPressed, setMenuPressed] = useState(false);
+  const [listPressed, setListPressed] = useState(false);
+  const [volumeUpPressed, setVolumeUpPressed] = useState(false);
+  const [volumeDownPressed, setVolumeDownPressed] = useState(false);
+  const [micPressed, setMicPressed] = useState(false);
+  const [castPressed, setCastPressed] = useState(false);
+  const [settingsPressed, setSettingsPressed] = useState(false);
+  const [mutePressed, setMutePressed] = useState(false);
+  const [channelUpPressed, setChannelUpPressed] = useState(false);
+  const [channelDownPressed, setChannelDownPressed] = useState(false);
+  const [backPressed, setBackPressed] = useState(false);
+  const [homePressed, setHomePressed] = useState(false);
+  const [appsPressed, setAppsPressed] = useState(false);
+  const [channelsPressed, setChannelsPressed] = useState(false);
 
   const handleRemoteAction = async (action: string) => {
     if (action === 'Cast') {
@@ -166,25 +183,52 @@ function AppContent() {
       {/* Top Control Section */}
       <View style={styles.topSection}>
         <TouchableOpacity
-          style={styles.powerButton}
+          style={[
+            styles.powerButton,
+            powerPressed && {
+              transform: [{ scale: 0.95 }],
+              elevation: 6,
+              shadowOffset: { width: 0, height: 3 },
+            }
+          ]}
           onPress={() => handleRemoteAction('Power')}
-          activeOpacity={0.7}
+          onPressIn={() => setPowerPressed(true)}
+          onPressOut={() => setPowerPressed(false)}
+          activeOpacity={1}
         >
           <Icon name="power" size={24} color={colors.button.danger} />
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.menuButton}
+          style={[
+            styles.menuButton,
+            menuPressed && {
+              transform: [{ scale: 0.95 }],
+              elevation: 6,
+              shadowOffset: { width: 0, height: 3 },
+            }
+          ]}
           onPress={() => handleRemoteAction('Menu')}
-          activeOpacity={0.7}
+          onPressIn={() => setMenuPressed(true)}
+          onPressOut={() => setMenuPressed(false)}
+          activeOpacity={1}
         >
           <Text style={styles.menuText}>:: MENU</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.listButton}
+          style={[
+            styles.listButton,
+            listPressed && {
+              transform: [{ scale: 0.95 }],
+              elevation: 6,
+              shadowOffset: { width: 0, height: 3 },
+            }
+          ]}
           onPress={() => setShowTestPairingModal(true)}
-          activeOpacity={0.7}
+          onPressIn={() => setListPressed(true)}
+          onPressOut={() => setListPressed(false)}
+          activeOpacity={1}
         >
           <Icon name="list" size={24} color={colors.text.primary} />
         </TouchableOpacity>
@@ -194,9 +238,18 @@ function AppContent() {
       <View style={styles.centralSection}>
         {/* Volume Control - now matches Channel Control exactly */}
         <TouchableOpacity
-          style={styles.volChControl}
+          style={[
+            styles.volChControl,
+            (volumeUpPressed || volumeDownPressed) && {
+              transform: [{ scale: 0.98 }],
+              elevation: 8,
+              shadowOffset: { width: 0, height: 4 },
+            }
+          ]}
           onPress={() => handleRemoteAction('Volume')}
-          activeOpacity={0.7}
+          onPressIn={() => setVolumeUpPressed(true)}
+          onPressOut={() => setVolumeUpPressed(false)}
+          activeOpacity={1}
         >
           <Icon name="add" size={27} color={colors.primary.violet} />
           <Text style={styles.volumeText}>VOL</Text>
@@ -206,34 +259,70 @@ function AppContent() {
         {/* Function Buttons Grid */}
         <View style={styles.functionGrid}>
           <TouchableOpacity
-            style={styles.functionButton}
+            style={[
+              styles.functionButton,
+              micPressed && {
+                transform: [{ scale: 0.95 }],
+                elevation: 8,
+                shadowOffset: { width: 0, height: 4 },
+              }
+            ]}
             onPress={() => handleRemoteAction('Microphone')}
-            activeOpacity={0.7}
+            onPressIn={() => setMicPressed(true)}
+            onPressOut={() => setMicPressed(false)}
+            activeOpacity={1}
           >
             <Icon name="mic" size={20} color={colors.text.primary} />
             
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.functionButton}
+            style={[
+              styles.functionButton,
+              castPressed && {
+                transform: [{ scale: 0.95 }],
+                elevation: 8,
+                shadowOffset: { width: 0, height: 4 },
+              }
+            ]}
             onPress={() => handleRemoteAction('Cast')}
-            activeOpacity={0.7}
+            onPressIn={() => setCastPressed(true)}
+            onPressOut={() => setCastPressed(false)}
+            activeOpacity={1}
           >
             <Icon name="cast" size={20} color={colors.text.primary} />
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.functionButton}
+            style={[
+              styles.functionButton,
+              settingsPressed && {
+                transform: [{ scale: 0.95 }],
+                elevation: 8,
+                shadowOffset: { width: 0, height: 4 },
+              }
+            ]}
             onPress={() => handleRemoteAction('Settings')}
-            activeOpacity={0.7}
+            onPressIn={() => setSettingsPressed(true)}
+            onPressOut={() => setSettingsPressed(false)}
+            activeOpacity={1}
           >
             <Icon name="settings" size={20} color={colors.text.primary} />
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.functionButton}
+            style={[
+              styles.functionButton,
+              mutePressed && {
+                transform: [{ scale: 0.95 }],
+                elevation: 8,
+                shadowOffset: { width: 0, height: 4 },
+              }
+            ]}
             onPress={() => handleRemoteAction('Mute')}
-            activeOpacity={0.7}
+            onPressIn={() => setMutePressed(true)}
+            onPressOut={() => setMutePressed(false)}
+            activeOpacity={1}
           >
             <Icon name="mute" size={20} color={colors.text.primary} />
           </TouchableOpacity>
@@ -241,9 +330,18 @@ function AppContent() {
 
         {/* Channel Control */}
         <TouchableOpacity
-          style={styles.volChControl}
+          style={[
+            styles.volChControl,
+            (channelUpPressed || channelDownPressed) && {
+              transform: [{ scale: 0.98 }],
+              elevation: 8,
+              shadowOffset: { width: 0, height: 4 },
+            }
+          ]}
           onPress={() => handleRemoteAction('Channel')}
-          activeOpacity={0.7}
+          onPressIn={() => setChannelUpPressed(true)}
+          onPressOut={() => setChannelUpPressed(false)}
+          activeOpacity={1}
         >
           <Icon name="chevronUp" size={15} color={colors.text.primary} />
           <Text style={styles.channelText}>CH</Text>
@@ -262,17 +360,35 @@ function AppContent() {
       {/* Bottom Control Section */}
       <View style={styles.bottomSection}>
         <TouchableOpacity
-          style={styles.backButton}
+          style={[
+            styles.backButton,
+            backPressed && {
+              transform: [{ scale: 0.95 }],
+              elevation: 8,
+              shadowOffset: { width: 0, height: 4 },
+            }
+          ]}
           onPress={() => handleRemoteAction('Back')}
-          activeOpacity={0.7}
+          onPressIn={() => setBackPressed(true)}
+          onPressOut={() => setBackPressed(false)}
+          activeOpacity={1}
         >
           <Icon name="arrowBack" size={24} color={colors.text.primary} />
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.homeButton}
+          style={[
+            styles.homeButton,
+            homePressed && {
+              transform: [{ scale: 0.95 }],
+              elevation: 8,
+              shadowOffset: { width: 0, height: 4 },
+            }
+          ]}
           onPress={() => handleRemoteAction('Home')}
-          activeOpacity={0.7}
+          onPressIn={() => setHomePressed(true)}
+          onPressOut={() => setHomePressed(false)}
+          activeOpacity={1}
         >
           <Icon name="home" size={24} color={colors.text.primary} />
         </TouchableOpacity>
@@ -281,18 +397,36 @@ function AppContent() {
       {/* Bottom Function Buttons */}
       <View style={styles.bottomFunctions}>
         <TouchableOpacity
-          style={styles.appsButton}
+          style={[
+            styles.appsButton,
+            appsPressed && {
+              transform: [{ scale: 0.95 }],
+              elevation: 8,
+              shadowOffset: { width: 0, height: 4 },
+            }
+          ]}
           onPress={() => handleRemoteAction('Apps')}
-          activeOpacity={0.7}
+          onPressIn={() => setAppsPressed(true)}
+          onPressOut={() => setAppsPressed(false)}
+          activeOpacity={1}
         >
           <Icon name="apps" size={20} color={colors.text.primary} />
           <Text style={styles.appsText}>APPS</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={styles.channelsButton}
+          style={[
+            styles.channelsButton,
+            channelsPressed && {
+              transform: [{ scale: 0.95 }],
+              elevation: 8,
+              shadowOffset: { width: 0, height: 4 },
+            }
+          ]}
           onPress={() => handleRemoteAction('Channels')}
-          activeOpacity={0.7}
+          onPressIn={() => setChannelsPressed(true)}
+          onPressOut={() => setChannelsPressed(false)}
+          activeOpacity={1}
         >
           <Icon name="tv" size={20} color={colors.text.primary} />
           <Text style={styles.channelsText}>CHANNELS</Text>
@@ -399,10 +533,12 @@ const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
     boxShadow: `0 0 1px 0 ${colors.border.glowing}`,
   },
   menuButton: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.md,
+    width: 100,
+    height: 50,
     backgroundColor: colors.button.primary,
-    borderRadius: borderRadius.lg,
+    borderRadius: borderRadius.xl,
+    justifyContent: 'center',
+    alignItems: 'center',
     elevation: 10,
     shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 6 },
@@ -447,13 +583,23 @@ const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: spacing.lg,
-    elevation: 8,
+    // Enhanced 3D effect
+    elevation: 12,
     shadowColor: colors.shadow.primary,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    borderWidth: 1,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.5,
+    shadowRadius: 16,
+    borderWidth: 2,
     borderColor: colors.border.primary,
+    // 3D border effects
+    borderTopWidth: 1,
+    borderTopColor: colors.border.secondary,
+    borderLeftWidth: 1,
+    borderLeftColor: colors.border.secondary,
+    borderRightWidth: 3,
+    borderRightColor: colors.border.sharp,
+    borderBottomWidth: 3,
+    borderBottomColor: colors.border.sharp,
   },
   volumeText: {
     fontSize: typography.fontSize.sm,
@@ -476,13 +622,23 @@ const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
     borderRadius: borderRadius.xxxl,
     justifyContent: 'center',
     alignItems: 'center',
-    elevation: 10,
+    // Enhanced 3D effect
+    elevation: 12,
     shadowColor: colors.shadow.primary,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.5,
+    shadowRadius: 16,
     borderWidth: 2,
     borderColor: colors.border.primary,
+    // 3D border effects
+    borderTopWidth: 1,
+    borderTopColor: colors.border.secondary,
+    borderLeftWidth: 1,
+    borderLeftColor: colors.border.secondary,
+    borderRightWidth: 3,
+    borderRightColor: colors.border.sharp,
+    borderBottomWidth: 3,
+    borderBottomColor: colors.border.sharp,
   },
   channelText: {
     fontSize: typography.fontSize.sm,
@@ -504,13 +660,23 @@ const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
     borderBottomLeftRadius: borderRadius.xxl,
     justifyContent: 'center',
     alignItems: 'center',
-    elevation: 10,
+    // Enhanced 3D effect
+    elevation: 12,
     shadowColor: colors.shadow.primary,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.5,
+    shadowRadius: 16,
     borderWidth: 2,
     borderColor: colors.border.primary,
+    // 3D border effects
+    borderTopWidth: 1,
+    borderTopColor: colors.border.secondary,
+    borderLeftWidth: 1,
+    borderLeftColor: colors.border.secondary,
+    borderRightWidth: 3,
+    borderRightColor: colors.border.sharp,
+    borderBottomWidth: 3,
+    borderBottomColor: colors.border.sharp,
   },
   homeButton: {
     width: 60,
@@ -520,13 +686,23 @@ const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
     borderBottomRightRadius: borderRadius.xxl,
     justifyContent: 'center',
     alignItems: 'center',
-    elevation: 10,
+    // Enhanced 3D effect
+    elevation: 12,
     shadowColor: colors.shadow.primary,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.5,
+    shadowRadius: 16,
     borderWidth: 2,
     borderColor: colors.border.primary,
+    // 3D border effects
+    borderTopWidth: 1,
+    borderTopColor: colors.border.secondary,
+    borderLeftWidth: 1,
+    borderLeftColor: colors.border.secondary,
+    borderRightWidth: 3,
+    borderRightColor: colors.border.sharp,
+    borderBottomWidth: 3,
+    borderBottomColor: colors.border.sharp,
   },
   bottomFunctions: {
     flexDirection: 'row',
@@ -541,13 +717,23 @@ const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
     paddingVertical: spacing.md,
     backgroundColor: colors.button.primary,
     borderRadius: borderRadius.xl,
-    elevation: 10,
+    // Enhanced 3D effect
+    elevation: 12,
     shadowColor: colors.shadow.primary,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.5,
+    shadowRadius: 16,
     borderWidth: 2,
     borderColor: colors.border.primary,
+    // 3D border effects
+    borderTopWidth: 1,
+    borderTopColor: colors.border.secondary,
+    borderLeftWidth: 1,
+    borderLeftColor: colors.border.secondary,
+    borderRightWidth: 3,
+    borderRightColor: colors.border.sharp,
+    borderBottomWidth: 3,
+    borderBottomColor: colors.border.sharp,
   },
   appsText: {
     color: colors.text.primary,
@@ -563,13 +749,23 @@ const getStyles = (safeAreaInsets: any, responsive: any) => StyleSheet.create({
     paddingVertical: spacing.md,
     backgroundColor: colors.button.primary,
     borderRadius: borderRadius.xl,
-    elevation: 10,
+    // Enhanced 3D effect
+    elevation: 12,
     shadowColor: colors.shadow.primary,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.5,
+    shadowRadius: 16,
     borderWidth: 2,
     borderColor: colors.border.primary,
+    // 3D border effects
+    borderTopWidth: 1,
+    borderTopColor: colors.border.secondary,
+    borderLeftWidth: 1,
+    borderLeftColor: colors.border.secondary,
+    borderRightWidth: 3,
+    borderRightColor: colors.border.sharp,
+    borderBottomWidth: 3,
+    borderBottomColor: colors.border.sharp,
   },
   channelsText: {
     color: colors.text.primary,
