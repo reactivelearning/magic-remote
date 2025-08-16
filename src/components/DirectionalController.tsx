@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   },
   directionalContainer: {
     flex: 1,
-    backgroundColor: colors.background.quaternary,
+    backgroundColor: colors.background.primary,
     borderRadius: borderRadius.lg,
     justifyContent: 'center',
     alignItems: 'center',

@@ -9,12 +9,12 @@ export const colors = {
   
   // Background colors
   background: {
-    primary: '#000000FF',
-    secondary: '#121212FF',
-    tertiary: '#060606FF',
-    quaternary: '#1D1D1DFF', // 212121FF
-    quinary: '#222222FF',
-    senary: '#040303FF',
+    primary: '#12121F',
+    secondary: '#242438',
+  },
+
+  shadow: {
+    primary: '#242438',
   },
   
   // Text colors
@@ -26,17 +26,16 @@ export const colors = {
   
   // Border colors
   border: {
-    primary: '#ffffff30',
+    primary: '#292942FF',
     secondary: '#ffffff20',
-    accent: '#4ade80',
     glowing: '#ffffff',
-    dark: '#000000',
+    sharp: '#020110FF',
   },
   
   // Button colors
   button: {
-    primary: '#3a3a3a',
-    secondary: '#4a4a4a',
+    primary: '#222238FF',
+    secondary: '#252547FF',
     accent: '#8b5cf6',
     danger: '#ff4444',
   },

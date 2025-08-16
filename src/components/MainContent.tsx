@@ -64,7 +64,7 @@ const MainContent: React.FC<MainContentProps> = ({
 const styles = StyleSheet.create({
   mainContent: {
     flex: 1,
-    backgroundColor: colors.background.quaternary
+    backgroundColor: colors.background.primary
   },
 });
 

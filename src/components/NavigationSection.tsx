@@ -92,7 +92,7 @@ const NavigationSection: React.FC<NavigationSectionProps> = ({
             {
               backgroundColor: leftArrowColor.interpolate({
                 inputRange: [0, 1],
-                outputRange: [colors.background.tertiary, colors.primary.violet],
+                outputRange: [colors.background.primary, colors.primary.violet],
               }),
               borderColor: leftArrowColor.interpolate({
                 inputRange: [0, 1],
@@ -171,7 +171,7 @@ const NavigationSection: React.FC<NavigationSectionProps> = ({
             {
               backgroundColor: rightArrowColor.interpolate({
                 inputRange: [0, 1],
-                outputRange: [colors.background.tertiary, colors.primary.violet],
+                outputRange: [colors.background.primary, colors.primary.violet],
               }),
               borderColor: rightArrowColor.interpolate({
                 inputRange: [0, 1],
@@ -189,7 +189,7 @@ const NavigationSection: React.FC<NavigationSectionProps> = ({
 
 const styles = StyleSheet.create({
   navigationSection: {
-    backgroundColor: colors.background.quaternary,
+    backgroundColor: colors.background.primary,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   arrowContainer: {
     width: 32,
     height: 32,
-    backgroundColor: colors.background.tertiary,
+    backgroundColor: colors.background.primary,
     borderRadius: borderRadius.lg,
     justifyContent: 'center',
     alignItems: 'center',

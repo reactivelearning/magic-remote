@@ -294,7 +294,7 @@ const styles = StyleSheet.create({
     marginBottom: spacing.lg,
   },
   codeInput: {
-    backgroundColor: colors.background.tertiary,
+    backgroundColor: colors.background.primary,
     borderRadius: borderRadius.md,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
@@ -349,7 +349,7 @@ const styles = StyleSheet.create({
     marginHorizontal: spacing.xs,
   },
   cancelButton: {
-    backgroundColor: colors.background.tertiary,
+    backgroundColor: colors.background.primary,
     borderWidth: 1,
     borderColor: colors.border.secondary,
   },
@@ -367,7 +367,7 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
   },
   connectButtonDisabled: {
-    backgroundColor: colors.background.tertiary,
+    backgroundColor: colors.background.primary,
     elevation: 0,
     shadowOpacity: 0,
   },

@@ -298,7 +298,7 @@ const styles = StyleSheet.create({
   helpButton: {
     width: 40,
     height: 40,
-    backgroundColor: colors.background.tertiary,
+    backgroundColor: colors.background.primary,
     borderRadius: borderRadius.sm,
     justifyContent: 'center',
     alignItems: 'center',
@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
-    backgroundColor: colors.background.tertiary,
+    backgroundColor: colors.background.primary,
     borderRadius: borderRadius.md,
     marginBottom: spacing.sm,
     borderWidth: 1,

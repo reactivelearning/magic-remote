@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Modal,
   View,
   Text,
   TouchableOpacity,
@@ -9,23 +8,15 @@ import {
   Alert,
   Image,
 } from 'react-native';
-import Icon from './Icon';
+import Modal from './Modal';
+import Button from './Button';
 import { colors, spacing, borderRadius, typography } from '../theme';
+import { modalStyles, textStyles } from '../theme/sharedStyles';
 import TVControlService from '../services/TVControlService';
+import { App, AppsModalProps } from '../types';
+import Icon from './Icon';
 
-interface App {
-  id: string;
-  name: string;
-  icon: string;
-  imagePath?: any;
-  packageName?: string;
-  command?: string;
-}
 
-interface AppsModalProps {
-  visible: boolean;
-  onClose: () => void;
-}
 
 const AppsModal: React.FC<AppsModalProps> = ({
   visible,
@@ -39,7 +30,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '1',
       name: 'Netflix',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/netflix.png'),
+      imagePath: require('../../assets/images/apps-logo/netflix.png'),
       packageName: 'com.netflix.ninja',
       command: 'netflix'
     },
@@ -47,7 +38,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '2',
       name: 'YouTube',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/youtube.png'),
+      imagePath: require('../../assets/images/apps-logo/youtube.png'),
       packageName: 'com.google.android.youtube.tv',
       command: 'youtube'
     },
@@ -55,7 +46,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '3',
       name: 'Prime Video',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/prime.png'),
+      imagePath: require('../../assets/images/apps-logo/prime.png'),
       packageName: 'com.amazon.avod.thirdpartyclient',
       command: 'prime'
     },
@@ -63,7 +54,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '4',
       name: 'Disney+',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/disney.png'),
+      imagePath: require('../../assets/images/apps-logo/disney.png'),
       packageName: 'com.disney.disneyplus',
       command: 'disney'
     },
@@ -71,7 +62,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '5',
       name: 'Hulu',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/hulu.png'),
+      imagePath: require('../../assets/images/apps-logo/hulu.png'),
       packageName: 'com.hulu.plus',
       command: 'hulu'
     },
@@ -79,7 +70,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '6',
       name: 'HBO Max',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/hbo.png'),
+      imagePath: require('../../assets/images/apps-logo/hbo.png'),
       packageName: 'com.hbo.hbonow',
       command: 'hbo'
     },
@@ -87,7 +78,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '7',
       name: 'Spotify',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/spotify.png'),
+      imagePath: require('../../assets/images/apps-logo/spotify.png'),
       packageName: 'com.spotify.tv.android',
       command: 'spotify'
     },
@@ -95,7 +86,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '8',
       name: 'Plex',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/plex.png'),
+      imagePath: require('../../assets/images/apps-logo/plex.png'),
       packageName: 'com.plexapp.android',
       command: 'plex'
     },
@@ -103,7 +94,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '9',
       name: 'VLC',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/vlc.png'),
+      imagePath: require('../../assets/images/apps-logo/vlc.png'),
       packageName: 'org.videolan.vlc',
       command: 'vlc'
     },
@@ -111,7 +102,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '10',
       name: 'Kodi',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/kodi.png'),
+      imagePath: require('../../assets/images/apps-logo/kodi.png'),
       packageName: 'org.xbmc.kodi',
       command: 'kodi'
     },
@@ -119,28 +110,28 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '11',
       name: 'Settings',
       icon: 'settings',
-      imagePath: require('../assets/images/apps-logo/settings.png'),
+      imagePath: require('../../assets/images/apps-logo/settings.png'),
       command: 'settings'
     },
     {
       id: '12',
       name: 'Gallery',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/gallery.png'),
+      imagePath: require('../../assets/images/apps-logo/gallery.png'),
       command: 'gallery'
     },
     {
       id: '13',
       name: 'Apple TV+',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/appletv.png'),
+      imagePath: require('../../assets/images/apps-logo/appletv.png'),
       command: 'appletv'
     },
     {
       id: '14',
       name: 'Crunchyroll',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/crunchyroll.png'),
+      imagePath: require('../../assets/images/apps-logo/crunchyroll.png'),
       packageName: 'com.crunchyroll.crunchyroid',
       command: 'crunchyroll'
     },
@@ -148,7 +139,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '15',
       name: 'Twitch',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/twitch.png'),
+      imagePath: require('../../assets/images/apps-logo/twitch.png'),
       packageName: 'tv.twitch.android.app',
       command: 'twitch'
     },
@@ -156,7 +147,7 @@ const AppsModal: React.FC<AppsModalProps> = ({
       id: '16',
       name: 'TikTok',
       icon: 'tv',
-      imagePath: require('../assets/images/apps-logo/tiktok.png'),
+      imagePath: require('../../assets/images/apps-logo/tiktok.png'),
       packageName: 'com.zhiliaoapp.musically',
       command: 'tiktok'
     }
@@ -250,35 +241,11 @@ const AppsModal: React.FC<AppsModalProps> = ({
   );
 
   return (
-    <Modal
-      visible={visible}
-      animationType="slide"
-      transparent={true}
-      onRequestClose={onClose}
-    >
-      <TouchableOpacity 
-        style={styles.modalOverlay}
-        onPress={onClose}
-        activeOpacity={1}
-      >
-        <TouchableOpacity 
-          style={styles.bottomSheet}
-          onPress={() => {}} // Prevent closing when touching the content
-          activeOpacity={1}
-        >
-          {/* Handle */}
-          <TouchableOpacity 
-            style={styles.handleContainer}
-            onPress={onClose}
-            activeOpacity={0.7}
-          >
-            <View style={styles.handle} />
-          </TouchableOpacity>
-          
-          {/* Header */}
-          <View style={styles.header}>
-            <Text style={styles.title}>Apps</Text>
-          </View>
+    <Modal visible={visible} onClose={onClose}>
+      {/* Header */}
+      <View style={modalStyles.header}>
+        <Text style={modalStyles.title}>Apps</Text>
+      </View>
 
           {/* Apps Grid */}
           <ScrollView 
@@ -290,60 +257,12 @@ const AppsModal: React.FC<AppsModalProps> = ({
           </ScrollView>
 
           {/* Close Button */}
-          <TouchableOpacity style={styles.closeButton} onPress={onClose}>
-            <Text style={styles.closeButtonText}>Close</Text>
-          </TouchableOpacity>
-        </TouchableOpacity>
-      </TouchableOpacity>
+          <Button title="Close" onPress={onClose} variant="primary" style={styles.closeButton} />
     </Modal>
   );
 };
 
 const styles = StyleSheet.create({
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'flex-end',
-  },
-  bottomSheet: {
-    backgroundColor: colors.background.secondary,
-    borderTopLeftRadius: borderRadius.xl,
-    borderTopRightRadius: borderRadius.xl,
-    paddingTop: spacing.md,
-    paddingBottom: spacing.xl,
-    maxHeight: '80%',
-    elevation: 20,
-    shadowColor: colors.background.primary,
-    shadowOffset: { width: 0, height: -4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 12,
-    borderWidth: 2,
-    borderColor: colors.border.primary,
-  },
-  handleContainer: {
-    alignItems: 'center',
-    paddingVertical: spacing.sm,
-    marginBottom: spacing.lg,
-  },
-  handle: {
-    width: 40,
-    height: 4,
-    backgroundColor: colors.text.muted,
-    borderRadius: 2,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: spacing.xl,
-    marginBottom: spacing.lg,
-  },
-  title: {
-    fontSize: typography.fontSize.lg,
-    fontWeight: '700' as const,
-    color: colors.text.primary,
-    letterSpacing: typography.letterSpacing.wide,
-  },
   appsContainer: {
     flex: 1,
   },
@@ -356,7 +275,7 @@ const styles = StyleSheet.create({
   appItem: {
     width: '48%',
     aspectRatio: 1,
-    backgroundColor: colors.background.tertiary,
+    backgroundColor: colors.background.primary,
     borderRadius: borderRadius.md,
     justifyContent: 'center',
     alignItems: 'center',
@@ -364,7 +283,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border.secondary,
     elevation: 5,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.3,
     shadowRadius: 4,
@@ -379,10 +298,6 @@ const styles = StyleSheet.create({
     marginBottom: spacing.sm,
     justifyContent: 'center',
     alignItems: 'center',
-  },
-  appIconEmoji: {
-    fontSize: 24,
-    textAlign: 'center',
   },
   appIconImage: {
     width: 32,
@@ -401,31 +316,9 @@ const styles = StyleSheet.create({
   appNameSelected: {
     color: colors.text.primary,
   },
-  footer: {
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: colors.border.secondary,
-    alignItems: 'center',
-  },
   closeButton: {
-    backgroundColor: colors.primary.violet,
-    paddingHorizontal: spacing.xl,
-    paddingVertical: spacing.md,
-    borderRadius: borderRadius.md,
     marginHorizontal: spacing.xl,
     marginTop: spacing.lg,
-    alignItems: 'center',
-    elevation: 5,
-    shadowColor: colors.background.primary,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-  },
-  closeButtonText: {
-    fontSize: typography.fontSize.md,
-    fontWeight: '600' as const,
-    color: colors.text.primary,
   },
 });
 

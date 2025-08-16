@@ -49,7 +49,7 @@ const GradientButton: React.FC<GradientButtonProps> = ({
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: disabled ? colors.background.tertiary : color1,
+            backgroundColor: disabled ? colors.background.primary : color1,
           }
         ]} 
       />
@@ -63,7 +63,7 @@ const GradientButton: React.FC<GradientButtonProps> = ({
             left: 0,
             right: 0,
             bottom: 0,
-            backgroundColor: disabled ? colors.background.tertiary : color2,
+            backgroundColor: disabled ? colors.background.primary : color2,
             opacity: disabled ? 0.1 : 0.3,
           }
         ]} 

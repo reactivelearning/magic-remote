@@ -14,25 +14,24 @@ import {
   Text,
   TouchableOpacity,
   Alert,
-  SafeAreaView,
   Dimensions,
 } from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import DeviceScanner from './components/DeviceScanner';
-import NavigationSection from './components/NavigationSection';
-import MainContent from './components/MainContent';
-import Icon from './components/Icon';
-import GradientView from './components/GradientView';
-import PairingCodeModal from './components/PairingCodeModal';
-import FloatingConnectButton from './components/FloatingConnectButton';
-import ConnectDevicePopup from './components/ConnectDevicePopup';
-import AppsModal from './components/AppsModal';
-import { colors, spacing, borderRadius, typography } from './theme';
-import TVControlService, { RemoteCommand } from './services/TVControlService';
-import { TVDevice } from './services/TVDiscoveryService';
+import DeviceScanner from './src/components/DeviceScanner';
+import NavigationSection from './src/components/NavigationSection';
+import MainContent from './src/components/MainContent';
+import Icon from './src/components/Icon';
+import GradientView from './src/components/GradientView';
+import PairingCodeModal from './src/components/PairingCodeModal';
+import FloatingConnectButton from './src/components/FloatingConnectButton';
+import ConnectDevicePopup from './src/components/ConnectDevicePopup';
+import AppsModal from './src/components/AppsModal';
+import { colors, spacing, borderRadius, typography } from './src/theme';
+import TVControlService, { RemoteCommand } from './src/services/TVControlService';
+import { TVDevice } from './src/services/TVDiscoveryService';
 
 const { width, height } = Dimensions.get('window');
 
@@ -51,7 +50,7 @@ function App() {
     <SafeAreaProvider>
       <StatusBar 
         barStyle="light-content"
-        backgroundColor={colors.background.quaternary}
+        backgroundColor={colors.background.primary}
         translucent={false}
       />
       <AppContent />
@@ -421,7 +420,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     paddingRight: safeAreaInsets.right,
   },
   topSection: {
-    backgroundColor: colors.background.quaternary,
+    backgroundColor: colors.background.primary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -431,12 +430,12 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
   powerButton: {
     width: 50,
     height: 50,
-    backgroundColor: colors.background.secondary,
+    backgroundColor: colors.button.primary,
     borderRadius: borderRadius.xxl,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 10,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
     shadowRadius: 10,
@@ -447,10 +446,10 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
   menuButton: {
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
-    backgroundColor: colors.background.secondary,
+    backgroundColor: colors.button.primary,
     borderRadius: borderRadius.lg,
     elevation: 10,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
     shadowRadius: 10,
@@ -466,12 +465,12 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
   listButton: {
     width: 50,
     height: 50,
-    backgroundColor: colors.background.secondary,
+    backgroundColor: colors.button.primary,
     borderRadius: borderRadius.xxl,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 10,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
     shadowRadius: 10,
@@ -479,7 +478,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderColor: colors.border.primary,
   },
   centralSection: {
-    backgroundColor: colors.background.quaternary,
+    backgroundColor: colors.background.primary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -487,7 +486,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     paddingVertical: spacing.md,
   },
   volChControl: {
-    backgroundColor: colors.background.quaternary,
+    backgroundColor: colors.background.primary,
     width: 60,
     height: 200,
     borderRadius: borderRadius.xxxl,
@@ -496,7 +495,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     paddingVertical: spacing.lg,
     // Enhanced 3D effect with multiple shadow layers
     elevation: 10,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.6,
     shadowRadius: 15,
@@ -511,9 +510,9 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderLeftWidth: 1,
     borderLeftColor: colors.border.secondary,
     borderRightWidth: 3,
-    borderRightColor: colors.background.primary,
+    borderRightColor: colors.border.sharp,
     borderBottomWidth: 3,
-    borderBottomColor: colors.background.primary,
+    borderBottomColor: colors.border.sharp,
     // Transform for subtle 3D tilt
     // transform: [{ rotateX: '2deg' }, { rotateY: '1deg' }],
   },
@@ -530,20 +529,17 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     alignItems: 'center',
     width: 200,
     gap: spacing.sm,
-    padding: spacing.md,
-    borderRadius: borderRadius.sm,
-    backgroundColor: colors.background.secondary,
-    borderWidth: 1,
+    padding: spacing.sm,
   },
   functionButton: {
     width: 80,
     height: 80,
-    backgroundColor: colors.background.quinary,
-    borderRadius: borderRadius.sm,
+    backgroundColor: colors.button.primary,
+    borderRadius: borderRadius.xxxl,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 10,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
     shadowRadius: 10,
@@ -557,7 +553,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     letterSpacing: typography.letterSpacing.wide,
   },
   bottomSection: {
-    backgroundColor: colors.background.quaternary,
+    backgroundColor: colors.background.primary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.xl,
@@ -566,13 +562,13 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
   backButton: {
     width: 60,
     height: 50,
-    backgroundColor: colors.background.secondary,
+    backgroundColor: colors.button.primary,
     borderTopLeftRadius: borderRadius.xxl,
     borderBottomLeftRadius: borderRadius.xxl,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 10,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
     shadowRadius: 10,
@@ -582,13 +578,13 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
   homeButton: {
     width: 60,
     height: 50,
-    backgroundColor: colors.background.secondary,
+    backgroundColor: colors.button.primary,
     borderTopRightRadius: borderRadius.xxl,
     borderBottomRightRadius: borderRadius.xxl,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 10,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
     shadowRadius: 10,
@@ -596,7 +592,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderColor: colors.border.primary,
   },
   bottomFunctions: {
-    backgroundColor: colors.background.quaternary,
+    backgroundColor: colors.background.primary,
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.xl,
@@ -607,10 +603,10 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: spacing.xl,
     paddingVertical: spacing.md,
-    backgroundColor: colors.background.secondary,
+    backgroundColor: colors.button.primary,
     borderRadius: borderRadius.xl,
     elevation: 10,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
     shadowRadius: 10,
@@ -629,10 +625,10 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: spacing.xl,
     paddingVertical: spacing.md,
-    backgroundColor: colors.background.secondary,
+    backgroundColor: colors.button.primary,
     borderRadius: borderRadius.xl,
     elevation: 10,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.4,
     shadowRadius: 10,
@@ -658,7 +654,7 @@ const getStyles = (safeAreaInsets: any) => StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.status.success,
     elevation: 10,
-    shadowColor: colors.background.primary,
+    shadowColor: colors.shadow.primary,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,

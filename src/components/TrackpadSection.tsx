@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
   },
   trackpad: {
     flex: 1,
-    backgroundColor: colors.background.quaternary,
+    backgroundColor: colors.background.primary,
     borderRadius: borderRadius.lg,
     flexDirection: 'row',
     elevation: 10,
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   scrollButton: {
     width: 24,
     height: 24,
-    backgroundColor: colors.background.tertiary,
+    backgroundColor: colors.background.primary,
     borderRadius: borderRadius.sm,
     justifyContent: 'center',
     alignItems: 'center',
@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
   scrollTrack: {
     width: 6,
     height: 80,
-    backgroundColor: colors.background.tertiary,
+    backgroundColor: colors.background.primary,
     borderRadius: 3,
     borderWidth: 1,
     borderColor: colors.border.secondary,
